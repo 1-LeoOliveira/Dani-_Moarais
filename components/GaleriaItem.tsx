@@ -64,7 +64,12 @@ export default function GaleriaItem({ img, alt, title, sub, audio }: GaleriaItem
   // qualquer lugar da página, tocando e pausando na hora — depois disso, o
   // hover (ou o tap, no celular) já consegue tocar sozinho.
   useEffect(() => {
-    if (!audio) return;
+    // No toque, o tap no próprio card (handleTap) já é um gesto de usuário
+    // válido pro navegador — esse destravamento só é necessário pro hover no
+    // desktop. Sem essa checagem, o primeiro toque na página (até rolar a
+    // tela) disparava esse listener global e tocava a prévia de todos os
+    // cards ao mesmo tempo no celular.
+    if (!audio || !canHover) return;
     const el = audioRef.current;
     if (!el) return;
 
@@ -80,7 +85,7 @@ export default function GaleriaItem({ img, alt, title, sub, audio }: GaleriaItem
 
     document.addEventListener("pointerdown", unlock, { once: true });
     return () => document.removeEventListener("pointerdown", unlock);
-  }, [audio]);
+  }, [audio, canHover]);
 
   // Rede de segurança pro celular: como não existe "sair do hover" ao rolar a
   // tela, a música continuava tocando depois que o card saía da tela. Aqui a
