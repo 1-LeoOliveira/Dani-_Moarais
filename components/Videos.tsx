@@ -1,11 +1,17 @@
 import Image from "next/image";
-import VideoEmbed from "./VideoEmbed";
+import VideoCarousel, { type VideoItem } from "./VideoCarousel";
 import bgPhoto from "@/public/images/show-2.jpg";
 import thumb from "@/public/images/video-thumb.jpg";
 
 const YOUTUBE_LINK = "https://www.youtube.com/@DaniMoraisOficial";
-const FEATURED_VIDEO_ID = "qfE2GBLMpR4";
 const MARQUEE_TEXT = "Assista agora ✦ Assista agora ✦ Assista agora ✦ Assista agora ✦";
+
+const VIDEOS: VideoItem[] = [
+  { id: "qfE2GBLMpR4", title: "Mal Acostumado (Ao Vivo)", thumb },
+  { id: "6tWro5v-IU8", title: "Eva / Você e Eu / Me Abraça / Cobertor — Pode Chegar #1" },
+  { id: "SUqpc-WcvvI", title: "Flores / Não Tem Lua — Pode Chegar #1" },
+  { id: "OeF50eSSgCU", title: "Cuida de Mim — Pode Chegar #1" },
+];
 
 export default function Videos() {
   return (
@@ -15,7 +21,7 @@ export default function Videos() {
       </div>
       <div className="content wrap">
         <h2>Vídeos</h2>
-        <VideoEmbed videoId={FEATURED_VIDEO_ID} thumb={thumb} alt="Dani Morais no palco" />
+        <VideoCarousel videos={VIDEOS} />
         <div className="video-marquee">
           <div className="video-marquee-track">
             <span>{MARQUEE_TEXT}</span>
