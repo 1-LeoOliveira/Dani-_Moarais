@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="hero-bg">
         <Image
           src={heroPhoto}
-          alt="Dani Morais cantando no palco"
+          alt="Dani Morais cantando com a banda em show intimista"
           fill
           priority
           sizes="100vw"

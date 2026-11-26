@@ -427,7 +427,7 @@ header.scrolled {
   z-index: 0;
 }
 .hero-bg img {
-  object-position: center 18%;
+  object-position: 45% 40%;
 }
 .hero-bg::after {
   content: "";
